@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bliep - Berichten zonder internet</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: #1a1a1a;
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #2563eb;
+        }
+
+        header nav a {
+            color: #666;
+            text-decoration: none;
+            margin-left: 2rem;
+            font-size: 0.95rem;
+        }
+
+        header nav a:hover {
+            color: #2563eb;
+        }
+
+        /* Hero */
+        .hero {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            color: #1a1a1a;
+        }
+
+        .hero-content h1 span {
+            color: #2563eb;
+        }
+
+        .hero-content p {
+            font-size: 1.25rem;
+            color: #666;
+            margin-bottom: 2rem;
+        }
+
+        .hero-image {
+            background: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%);
+            border-radius: 1.5rem;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #6366f1;
+            font-size: 1rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 0.5rem;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: background 0.2s;
+        }
+
+        .btn:hover {
+            background: #1d4ed8;
+        }
+
+        .price {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .price-note {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Features */
+        .features {
+            background: #f8fafc;
+            padding: 5rem 2rem;
+        }
+
+        .features-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .features h2 {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .feature {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .feature-icon {
+            width: 64px;
+            height: 64px;
+            background: #dbeafe;
+            border-radius: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 1.5rem;
+        }
+
+        .feature h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        /* What's in the box */
+        .box-contents {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 5rem 2rem;
+        }
+
+        .box-contents h2 {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .contents-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contents-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: #f8fafc;
+            border-radius: 0.75rem;
+        }
+
+        .contents-item span {
+            font-size: 1.5rem;
+        }
+
+        /* How it works */
+        .how-it-works {
+            background: #1e293b;
+            color: white;
+            padding: 5rem 2rem;
+        }
+
+        .how-it-works-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .how-it-works h2 {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .step {
+            text-align: center;
+        }
+
+        .step-number {
+            width: 48px;
+            height: 48px;
+            background: #2563eb;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-weight: 700;
+            font-size: 1.25rem;
+        }
+
+        .step h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        .step p {
+            color: #94a3b8;
+            font-size: 0.95rem;
+        }
+
+        /* CTA */
+        .cta {
+            text-align: center;
+            padding: 5rem 2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .cta h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .cta p {
+            color: #666;
+            margin-bottom: 2rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #f8fafc;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        footer p {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        footer a {
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero {
+                grid-template-columns: 1fr;
+                padding: 2rem 1.5rem;
+            }
+
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .hero-image {
+                height: 250px;
+            }
+
+            .features-grid,
+            .steps {
+                grid-template-columns: 1fr;
+            }
+
+            .contents-list {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">Bliep</div>
+        <nav>
+            <a href="#hoe-werkt-het">Hoe werkt het?</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Berichten sturen <span>zonder internet</span></h1>
+            <p>Blijf verbonden met je gezin, ook zonder telefoonnetwerk. Ideaal voor festivals, stroomuitval, of gewoon als backup.</p>
+            <div class="price">€149</div>
+            <p class="price-note">Set van 2 apparaten • Gratis verzending</p>
+            <a href="#kopen" class="btn">Bestel nu</a>
+        </div>
+        <div class="hero-image">
+            [Product foto]
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features">
+        <div class="features-inner">
+            <h2>Waarom Bliep?</h2>
+            <div class="features-grid">
+                <div class="feature">
+                    <div class="feature-icon">📡</div>
+                    <h3>Tot 10 km bereik</h3>
+                    <p>In de stad bereik je makkelijk 5-10 kilometer. In open gebied nog veel verder.</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">🔋</div>
+                    <h3>Dagen batterij</h3>
+                    <p>Eén keer opladen en je hebt dagen bereik. Inclusief oplaadbare batterij.</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">💰</div>
+                    <h3>Geen abonnement</h3>
+                    <p>Eenmalige aanschaf, geen maandelijkse kosten. Geen simkaart nodig.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- What's in the box -->
+    <section class="box-contents">
+        <h2>Wat zit er in de doos?</h2>
+        <div class="contents-list">
+            <div class="contents-item">
+                <span>📱</span>
+                <div>2× Bliep apparaat</div>
+            </div>
+            <div class="contents-item">
+                <span>🔌</span>
+                <div>2× USB-C oplaadkabel</div>
+            </div>
+            <div class="contents-item">
+                <span>📶</span>
+                <div>2× Antenne</div>
+            </div>
+            <div class="contents-item">
+                <span>📖</span>
+                <div>Snelstartgids (NL)</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="how-it-works" id="hoe-werkt-het">
+        <div class="how-it-works-inner">
+            <h2>Zo werkt het</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Download de app</h3>
+                    <p>Gratis beschikbaar voor iPhone en Android.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Verbind via Bluetooth</h3>
+                    <p>Koppel je telefoon aan het Bliep apparaat.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Stuur berichten</h3>
+                    <p>Klaar! Berichten worden via radio verzonden.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta" id="kopen">
+        <h2>Klaar om te bestellen?</h2>
+        <p>Ontvang je Bliep set binnen 2-3 werkdagen. 14 dagen bedenktijd.</p>
+        <div class="price">€149</div>
+        <p class="price-note">Inclusief BTW • Gratis verzending</p>
+        <a href="#" class="btn">Bestel nu</a>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <p>Vragen? Mail naar <a href="mailto:hallo@bliep.org">hallo@bliep.org</a></p>
+        <p>14 dagen retourrecht • <a href="#">Algemene voorwaarden</a> • <a href="#">Privacy</a></p>
+        <p style="margin-top: 1rem;">© 2026 Bliep</p>
+    </footer>
+</body>
+</html>
